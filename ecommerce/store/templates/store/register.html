@@ -1,0 +1,13 @@
+{% extends 'store/base.html' %}
+
+{% block content %}
+<section class="panel narrow">
+    <h1>Registration</h1>
+    <form method="post">
+        {% csrf_token %}
+        {% include 'store/form_helpers.html' %}
+        <button type="submit">Register</button>
+    </form>
+    <p class="muted">Already registered? <a href="{% url 'login' %}">Login</a></p>
+</section>
+{% endblock %}

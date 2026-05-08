@@ -1,0 +1,30 @@
+{% extends 'store/base.html' %}
+
+{% block content %}
+<h1>Browse Products</h1>
+<form class="filters" method="get">
+    <input type="text" name="q" placeholder="Search by product name" value="{{ query }}">
+    <select name="category">
+        <option value="">All categories</option>
+        {% for category in categories %}
+            <option value="{{ category.id }}" {% if selected_category == category.id|stringformat:'s' %}selected{% endif %}>{{ category.name }}</option>
+        {% endfor %}
+    </select>
+    <button type="submit">Search</button>
+</form>
+
+<section class="grid">
+    {% for product in products %}
+        <article class="card">
+            {% if product.image %}<img src="{{ product.image.url }}" alt="{{ product.name }}">{% endif %}
+            <h3>{{ product.name }}</h3>
+            <p>{{ product.category.name }}</p>
+            <p><strong>{{ product.price }}</strong> | Stock: {{ product.stock }}</p>
+            <p>{{ product.description }}</p>
+            <a class="button" href="{% url 'create_order' %}?product={{ product.id }}">Order</a>
+        </article>
+    {% empty %}
+        <p>No products found.</p>
+    {% endfor %}
+</section>
+{% endblock %}

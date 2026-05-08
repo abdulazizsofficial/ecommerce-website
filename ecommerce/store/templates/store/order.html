@@ -1,0 +1,12 @@
+{% extends 'store/base.html' %}
+
+{% block content %}
+<section class="panel narrow">
+    <h1>Product Ordering</h1>
+    <form method="post">
+        {% csrf_token %}
+        {% include 'store/form_helpers.html' %}
+        <button type="submit">Place Order</button>
+    </form>
+</section>
+{% endblock %}

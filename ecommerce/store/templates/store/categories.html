@@ -1,0 +1,25 @@
+{% extends 'store/base.html' %}
+
+{% block content %}
+<h1>Category Management</h1>
+<section class="panel">
+    <form method="post">
+        {% csrf_token %}
+        {% include 'store/form_helpers.html' %}
+        <button type="submit">Add Category</button>
+    </form>
+</section>
+<section class="section">
+    <h2>Categories</h2>
+    <div class="grid">
+        {% for category in categories %}
+            <article class="card">
+                <h3>{{ category.name }}</h3>
+                <p>{{ category.description|default:'No description' }}</p>
+            </article>
+        {% empty %}
+            <p>No categories added yet.</p>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}

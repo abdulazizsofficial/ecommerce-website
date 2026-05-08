@@ -1,0 +1,12 @@
+{% extends 'store/base.html' %}
+
+{% block content %}
+<section class="panel narrow">
+    <h1>{% if profile_obj.user_type == 'ADMIN' %}Admin Store Profile{% else %}Customer Profile{% endif %}</h1>
+    <form method="post">
+        {% csrf_token %}
+        {% include 'store/form_helpers.html' %}
+        <button type="submit">Save Profile</button>
+    </form>
+</section>
+{% endblock %}
